@@ -1,0 +1,22 @@
+@echo off
+REM -- Configura o logon automático no Windows 11 --
+
+REM Defina suas credenciais abaixo
+SET "USUARIO=SEU_USUARIO_AQUI"
+SET "SENHA=SUA_SENHA_AQUI"
+REM Para contas locais, o domínio é o nome do computador. Para contas de domínio, insira o nome do domínio.
+SET "DOMINIO=%COMPUTERNAME%" 
+
+REM Caminho do Registro para Winlogon
+SET "REG_PATH=HKLM\Software\Microsoft\Windows NT\CurrentVersion\Winlogon"
+
+REM Adiciona as chaves necessárias ao Registro
+REG ADD "%REG_PATH%" /v AutoAdminLogon /t REG_SZ /d 1 /f
+REG ADD "%REG_PATH%" /v DefaultUserName /t REG_SZ /d "%USUARIO%" /f
+REG ADD "%REG_PATH%" /v DefaultPassword /t REG_SZ /d "%SENHA%" /f
+REG ADD "%REG_PATH%" /v DefaultDomainName /t REG_SZ /d "%DOMINIO%" /f
+
+echo.
+echo Logon automatico configurado com sucesso para o usuario: %USUARIO%
+echo Sera necessario reiniciar o computador para que as alteracoes tenham efeito.
+pause
